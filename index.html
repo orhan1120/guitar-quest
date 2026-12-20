@@ -3,371 +3,433 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>Guitar Quest Studio</title>
 <style>
-:root {
-  --bg:#101827; --panel:#1b293b; --card:#24364a;
-  --gold:#f5bd55; --green:#43d69a; --white:#f5f7fb;
-  --muted:#a8b6c8;
+:root{
+--bg:#101827;--panel:#1b293b;--card:#26384d;
+--gold:#ffc857;--cyan:#59e1dc;--green:#5ce0a0;
+--white:#f5f7ff;--muted:#a8b6c8;--red:#ff7777
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:system-ui,-apple-system,sans-serif;
-}
-header{padding:25px 18px 15px;text-align:center}
-header h1{margin:0;color:var(--gold);font-size:27px}
-header p{color:var(--muted);margin:7px 0}
-nav{
- display:flex;overflow-x:auto;gap:8px;padding:12px;
- background:#172337;position:sticky;top:0;z-index:5
-}
-button{
- border:0;border-radius:12px;padding:12px 16px;
- background:var(--card);color:white;font-size:15px;
- cursor:pointer
-}
-nav button.active,.primary{background:var(--gold);color:#182130;font-weight:bold}
-main{padding:14px;max-width:720px;margin:auto}
+body{margin:0;background:var(--bg);color:var(--white);
+font-family:system-ui,sans-serif}
+header{padding:22px 16px;background:#18263b;text-align:center;
+border-bottom:1px solid #34465c}
+header h1{margin:0;color:var(--gold);font-size:24px}
+header p{color:var(--muted);margin:5px 0}
+nav{display:flex;overflow-x:auto;gap:7px;padding:11px;
+background:#172337;position:sticky;top:0;z-index:5}
+button{background:var(--card);color:white;border:1px solid #45566c;
+border-radius:11px;padding:12px 15px;font-size:14px;cursor:pointer}
+button.active,.primary{background:var(--gold);color:#182130;
+font-weight:800;border-color:var(--gold)}
+button:disabled{opacity:.4}
+main{max-width:760px;margin:auto;padding:15px}
 section{display:none}
 section.active{display:block}
-.card{
- background:var(--panel);border:1px solid #34465c;
- padding:19px;border-radius:18px;margin-bottom:15px
-}
-h2{font-size:22px;margin:0 0 12px}
-h3{margin:10px 0}
-p{line-height:1.55;color:var(--muted)}
-.big{font-size:42px;font-weight:bold;color:var(--gold)}
-button:disabled{opacity:.4}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-select,input{padding:11px;border-radius:10px;border:1px solid #53657a;background:#172337;color:white;font-size:16px}
-.note{font-size:34px;color:var(--green);font-weight:bold}
-#meter{height:12px;background:#34465c;border-radius:20px;overflow:hidden;margin:15px 0}
-#meterFill{height:100%;width:50%;background:var(--green);transition:.1s}
-.string{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #34465c}
-.chordGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.chord{background:var(--card);padding:12px;border-radius:13px;text-align:center}
-.chord canvas{width:100%;max-width:180px}
-.fretboard{overflow-x:auto}
-.fretboard table{border-collapse:collapse;width:100%;min-width:340px}
-.fretboard td{border:1px solid #64748b;text-align:center;padding:9px 3px}
-.fretboard td:first-child{background:#34465c}
-.dot{background:var(--gold);color:#172337;border-radius:50%;font-weight:bold}
-.timer{font-size:48px;text-align:center;color:var(--gold);font-weight:bold}
-.small{font-size:13px}
+.panel{background:var(--panel);border:1px solid #35465c;
+border-radius:17px;padding:18px;margin-bottom:14px}
+h2{margin:0 0 12px;font-size:21px}
+h3{margin:12px 0 6px}
+p{color:var(--muted);line-height:1.55}
+small{color:var(--muted)}
+.hero{background:linear-gradient(135deg,#263d5e,#3b3152)}
+.hero h2{font-size:27px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid #40516a;
+border-radius:13px;padding:15px;text-align:left}
+.tile b{display:block;margin:8px 0}
+.tile span{font-size:27px}
+.full{width:100%;margin-top:10px}
+.gold{color:var(--gold)}
+.green{color:var(--green)}
+.center{text-align:center}
+.big{font-size:43px;font-weight:850;color:var(--gold)}
+.note{font-size:42px;color:var(--cyan);font-weight:900}
+.meter{height:12px;background:#39475b;border-radius:20px;
+overflow:hidden;margin:15px 0}
+#meterFill{height:100%;width:50%;background:var(--green)}
+.row{display:flex;justify-content:space-between;gap:8px;
+align-items:center;padding:11px 0;border-bottom:1px solid #34465c}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1}
+.diagram{display:block;margin:12px auto;max-width:200px;width:100%}
+.stringbtn{display:flex;justify-content:space-between;
+width:100%;margin:6px 0;text-align:left}
+.progress{height:8px;background:#39475b;border-radius:10px;
+overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--cyan);width:0}
+.choice{margin:4px}
+.feedback{padding:12px;text-align:center;color:var(--gold);
+min-height:40px}
+.timer{font-size:48px;text-align:center;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+input[type=checkbox]{accent-color:var(--green);width:18px;height:18px}
 footer{text-align:center;padding:25px;color:var(--muted)}
+@media(max-width:400px){.grid{gap:8px}.tile{padding:11px}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🎸 GUITAR QUEST STUDIO</h1>
 <p>Your personal classical guitar teacher</p>
 </header>
 
-<nav>
-<button class="active" onclick="showTab('home',this)">Home</button>
-<button onclick="showTab('tuner',this)">Live tuner</button>
-<button onclick="showTab('chords',this)">Chords</button>
-<button onclick="showTab('notes',this)">Fretboard</button>
-<button onclick="showTab('rhythm',this)">Rhythm</button>
-<button onclick="showTab('practice',this)">Practice</button>
+<nav id="nav">
+<button class="active" data-tab="home">Home</button>
+<button data-tab="tuner">🎤 Tuner</button>
+<button data-tab="strings">Strings</button>
+<button data-tab="chords">Chords</button>
+<button data-tab="rhythm">Rhythm</button>
+<button data-tab="lessons">Lessons</button>
 </nav>
 
 <main>
-
 <section id="home" class="active">
-<div class="card">
-<h2>Welcome to your guitar studio!</h2>
-<p>Learn step by step. Practice with your real guitar. Build your skills every day.</p>
-<div class="big">🎵 Let's play!</div>
-<div class="actions">
-<button class="primary" onclick="showTab('tuner')">Start tuning</button>
-<button onclick="showTab('practice')">Start today's lesson</button>
+<div class="panel hero">
+<small class="gold">YOUR PERSONAL TRAINING STUDIO</small>
+<h2>Let's make music. 🎶</h2>
+<p>Pick up your guitar. Follow a lesson. Practise at your own pace. Every little step makes you better.</p>
+<div class="grid">
+<div><div class="big" id="xp">0</div><small>Practice points</small></div>
+<div><div class="big" id="sessions">0</div><small>Sessions completed</small></div>
 </div>
+<div class="progress"><div id="homeProgress"></div></div>
 </div>
-<div class="card">
-<h2>Your learning journey</h2>
-<div class="string"><span>Chords explored</span><strong id="chordProgress">0</strong></div>
-<div class="string"><span>Note quizzes completed</span><strong id="noteProgress">0</strong></div>
-<div class="string"><span>Practice sessions</span><strong id="sessionProgress">0</strong></div>
+<h2>Your training studio</h2>
+<div class="grid">
+<button class="tile" onclick="tab('tuner')"><span>🎤</span><b>Live tuner</b><small>Listen to your guitar</small></button>
+<button class="tile" onclick="tab('strings')"><span>🎸</span><b>Six strings</b><small>Learn every string</small></button>
+<button class="tile" onclick="tab('chords')"><span>🎼</span><b>Chord teacher</b><small>Learn finger positions</small></button>
+<button class="tile" onclick="tab('rhythm')"><span>🥁</span><b>Rhythm studio</b><small>Practise your timing</small></button>
 </div>
-<div class="card">
-<h2>Today's training plan</h2>
-<p>01 · Tune your guitar – 3 minutes</p>
-<p>02 · Practice two chords – 7 minutes</p>
-<p>03 · Learn notes – 5 minutes</p>
-<p>04 · Rhythm and music – 10 minutes</p>
-<button class="primary" onclick="showTab('practice')">Begin training</button>
+<div class="panel">
+<h3>Today's mission</h3>
+<p>1. Tune your guitar.</p>
+<p>2. Practise the six open strings.</p>
+<p>3. Learn Em and Am.</p>
+<p>4. Practise four beats with the metronome.</p>
+<button class="primary full" onclick="tab('lessons')">Start guided training →</button>
 </div>
 </section>
 
 <section id="tuner">
-<div class="card">
+<div class="panel center">
 <h2>🎤 Live guitar tuner</h2>
-<p>Allow microphone access, then play one open string at a time. The app listens and identifies the closest musical note.</p>
-<div style="text-align:center;padding:15px">
-<div id="tunerStatus">Microphone is off</div>
-<div class="note" id="detectedNote">--</div>
-<div id="frequency">Frequency: -- Hz</div>
-<div id="tuningAdvice">Ready to tune?</div>
-<div id="meter"><div id="meterFill"></div></div>
-<div id="cents">Cents: --</div>
+<p>Allow microphone access. Play one open string at a time, close to your phone.</p>
+<div id="micStatus">Microphone is switched off.</div>
+<div class="note" id="pitch">--</div>
+<div id="hz">Frequency: -- Hz</div>
+<div class="meter"><div id="meterFill"></div></div>
+<h3 id="tuneAdvice">Ready to tune?</h3>
+<div id="cents">Waiting for a note...</div>
+<button class="primary full" id="micButton" onclick="toggleMic()">Start microphone</button>
 </div>
-<button class="primary" id="micButton" onclick="toggleMic()">Start microphone</button>
-<p class="small">Standard classical guitar tuning, from thickest to thinnest: E2, A2, D3, G3, B3, E4.</p>
-<div id="strings"></div>
+<div class="panel">
+<h3>Standard classical guitar tuning</h3>
+<div id="tuningStrings"></div>
+<p><small>From the thickest string to the thinnest: E2, A2, D3, G3, B3, E4.</small></p>
+</div>
+<div class="panel">
+<h3>How to tune</h3>
+<p>1. Play only one string.</p>
+<p>2. Look at the detected note.</p>
+<p>3. If the note is too low, tighten the string slightly. If too high, loosen it slightly.</p>
+<p>4. Stop when the meter is near the center and the app says IN TUNE.</p>
+<p><small>Turn the tuning peg gently. Never force a string.</small></p>
+</div>
+</section>
+
+<section id="strings">
+<div class="panel">
+<h2>🎸 Meet your six strings</h2>
+<p>Choose a string. See its note, hear a reference tone, then play the same open string on your guitar.</p>
+<div id="stringList"></div>
+</div>
+<div class="panel center">
+<small>YOUR SELECTED STRING</small>
+<div class="big" id="stringNote">E2</div>
+<h3 id="stringName">String 6 · Thickest</h3>
+<p id="stringInstruction">Play the thickest string without pressing any fret.</p>
+<button class="primary full" onclick="playReference()">🔊 Hear reference note</button>
+<button class="full" onclick="tab('tuner')">Open live tuner</button>
 </div>
 </section>
 
 <section id="chords">
-<div class="card">
-<h2>🎼 Learn your chords</h2>
-<p>Select a chord to see its fingering and practice instructions.</p>
-<div class="chordGrid" id="chordGrid"></div>
+<div class="panel">
+<h2>🎼 Chord academy</h2>
+<p>Select a chord to learn exactly where your fingers go.</p>
+<div class="grid" id="chordButtons"></div>
 </div>
-<div class="card">
-<h2 id="chordName">Choose a chord</h2>
-<div id="chordDiagram"></div>
-<div id="chordInfo"></div>
-<button class="primary" onclick="nextChord()">Next chord</button>
+<div class="panel center">
+<small>YOUR CHORD LESSON</small>
+<div class="big" id="chordTitle">Em</div>
+<div id="chordDrawing"></div>
+<div id="chordDescription"></div>
+<button class="primary full" onclick="markChord()">I've practised this chord ✓</button>
+<button class="full" onclick="nextChord()">Next chord →</button>
 </div>
-</section>
-
-<section id="notes">
-<div class="card">
-<h2>🎸 Your fretboard</h2>
-<p>Standard tuning. The numbers show fret positions. Tap a note to explore it.</p>
-<div class="fretboard"><table id="board"></table></div>
-</div>
-<div class="card">
-<h2>Note challenge</h2>
-<p id="quizQuestion">Find the note: C</p>
-<div class="actions" id="quizAnswers"></div>
-<p id="quizFeedback">Choose the correct note on the fretboard.</p>
-<button onclick="newQuiz()">New question</button>
+<div class="panel">
+<h3>Practice tip</h3>
+<p>Press each string just behind the metal fret. Keep your fingers curved. Play each string individually to check that it rings clearly.</p>
+<p><small>The microphone tuner can check individual notes. It does not yet verify all chord finger positions.</small></p>
 </div>
 </section>
 
 <section id="rhythm">
-<div class="card">
-<h2>🥁 Your metronome</h2>
-<div class="timer" id="bpmDisplay">80 BPM</div>
-<label for="bpm">Speed</label>
-<input id="bpm" type="range" min="40" max="180" value="80" oninput="updateBpm()">
+<div class="panel center">
+<h2>🥁 Rhythm studio</h2>
+<p>Start slowly. Play one downstroke on each beat.</p>
+<div class="timer" id="bpmText">60 BPM</div>
+<input type="range" min="40" max="160" value="60" id="bpm">
 <div class="actions">
 <button class="primary" id="metroButton" onclick="toggleMetro()">Start metronome</button>
+<button onclick="setBpm(60)">Beginner · 60</button>
+<button onclick="setBpm(80)">Medium · 80</button>
 </div>
-<p id="beatDisplay">Ready to play</p>
+<div class="big" id="beat">—</div>
+<p id="beatHint">Listen to the beats and play along.</p>
 </div>
-<div class="card">
-<h2>Rhythm exercise</h2>
-<p>Start at 60 BPM. Play one downstroke on every beat.</p>
-<p>1 – 2 – 3 – 4</p>
-<p>When comfortable, try two down-up movements per beat.</p>
-</div>
-</section>
-
-<section id="practice">
-<div class="card">
-<h2>🏆 Guided practice session</h2>
-<p>Follow these exercises in order. Take your time and enjoy playing.</p>
-<div id="exerciseList"></div>
-<div class="actions">
-<button class="primary" onclick="finishSession()">Finish session</button>
-</div>
-<p id="practiceFeedback"></p>
-</div>
-<div class="card">
-<h2>Play your first progression</h2>
-<p>Practice changing between these chords:</p>
-<div class="big">Am → G → C → E</div>
-<p>Play each chord for four beats. Start slowly at 60 BPM.</p>
-<button class="primary" onclick="showTab('rhythm')">Open metronome</button>
+<div class="panel">
+<h3>Exercise 1 · Four beats</h3>
+<p>Count aloud: ONE, two, three, four.</p>
+<p>Play one gentle downstroke on each number.</p>
+<h3>Exercise 2 · Down and up</h3>
+<p>Count: ONE and TWO and THREE and FOUR and.</p>
+<p>Play down on the numbers and up on the word "and".</p>
 </div>
 </section>
 
+<section id="lessons">
+<div class="panel">
+<h2>📚 Your beginner training plan</h2>
+<p>Complete each exercise with your actual guitar. Tick it when you've practised.</p>
+<div id="lessonTasks"></div>
+<div class="progress"><div id="lessonProgress"></div></div>
+<div id="lessonCount" class="center gold">0 of 6 completed</div>
+<button class="primary full" onclick="finishLesson()">Complete practice session</button>
+<p id="lessonFeedback" class="center"></p>
+</div>
+<div class="panel">
+<h3>🎵 Your first chord progression</h3>
+<div class="big center">Em → Am → C → G</div>
+<p>Start with Em. Strum slowly four times. Change to Am and repeat. Then practise C and G.</p>
+<p>Don't rush. Clean chord changes are more important than speed.</p>
+</div>
+</section>
 </main>
-<footer>Guitar Quest Studio · Built for your musical journey ❤️</footer>
+<footer>GUITAR QUEST STUDIO · PRACTISE A LITTLE EVERY DAY ❤️</footer>
 
 <script>
-function showTab(id,btn){
- document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
-}
+const $=id=>document.getElementById(id);
+let progress=JSON.parse(localStorage.getItem('gqsProgress')||'{"xp":0,"sessions":0,"chords":[],"tasks":[]}');
 
-const chords=[
-{name:'Em',frets:[0,2,2,0,0,0],fingers:['','2','3','','',''],info:'A beautiful beginner chord. Use two fingers on the A and D strings.'},
-{name:'Am',frets:[0,0,2,2,1,0],fingers:['','','2','3','1',''],info:'Keep your fingers curved and avoid touching neighboring strings.'},
-{name:'C',frets:[0,3,2,0,1,0],fingers:['','3','2','','1',''],info:'Stretch your third finger to the A string, third fret.'},
-{name:'G',frets:[3,2,0,0,0,3],fingers:['2','1','','','','3'],info:'Keep the open strings ringing clearly.'},
-{name:'D',frets:[0,0,0,2,3,2],fingers:['','','','1','3','2'],info:'Play only the four thinnest strings.'},
-{name:'E',frets:[0,2,2,1,0,0],fingers:['','2','3','1','',''],info:'A classic major chord. Listen for a bright sound.'},
-{name:'Dm',frets:[0,0,0,2,3,1],fingers:['','','','2','3','1'],info:'Keep your fingers close to the frets.'},
-{name:'A',frets:[0,0,2,2,2,0],fingers:['','','1','2','3',''],info:'Place three fingers close together on the second fret.'}
+function save(){
+ localStorage.setItem('gqsProgress',JSON.stringify(progress));
+ $('xp').textContent=progress.xp;
+ $('sessions').textContent=progress.sessions;
+ $('homeProgress').style.width=(progress.xp%100)+'%';
+}
+function tab(id){
+ document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+ $(id).classList.add('active');
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+const strings=[
+{name:'E2',label:'String 6 · Thickest',freq:82.41,desc:'Play the thickest string, without pressing any fret.'},
+{name:'A2',label:'String 5',freq:110,desc:'Play the second thickest string open.'},
+{name:'D3',label:'String 4',freq:146.83,desc:'Play the fourth string open.'},
+{name:'G3',label:'String 3',freq:196,desc:'Play the third string open.'},
+{name:'B3',label:'String 2',freq:246.94,desc:'Play the second thinnest string open.'},
+{name:'E4',label:'String 1 · Thinnest',freq:329.63,desc:'Play the thinnest string open.'}
 ];
-let currentChord=0;
-let learned=new Set();
+let selectedString=0;
+function chooseString(i){
+ selectedString=i;let s=strings[i];
+ $('stringNote').textContent=s.name;
+ $('stringName').textContent=s.label;
+ $('stringInstruction').textContent=s.desc;
+}
+$('stringList').innerHTML=strings.map((s,i)=>`<button class="stringbtn" onclick="chooseString(${i})"><b>${s.label}</b><span class="gold">${s.name} · ${s.freq} Hz</span></button>`).join('');
+$('tuningStrings').innerHTML=strings.map(s=>`<div class="row"><span>${s.label}</span><b class="gold">${s.name}</b></div>`).join('');
+chooseString(0);
 
-function renderChords(){
- document.getElementById('chordGrid').innerHTML=chords.map((c,i)=>
- `<button class="chord" onclick="selectChord(${i})"><strong>${c.name}</strong><br><span class="small">${learned.has(c.name)?'✓ Practiced':'View chord'}</span></button>`
- ).join('');
+let audio=null;
+function playFrequency(freq){
+ const C=window.AudioContext||window.webkitAudioContext;
+ if(!C)return;
+ if(!audio)audio=new C();
+ audio.resume();
+ const osc=audio.createOscillator(),gain=audio.createGain();
+ osc.type='triangle';osc.frequency.value=freq;
+ gain.gain.setValueAtTime(.12,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+1.1);
+ osc.connect(gain);gain.connect(audio.destination);
+ osc.start();osc.stop(audio.currentTime+1.1);
 }
-function selectChord(i){
- currentChord=i;let c=chords[i];
- document.getElementById('chordName').textContent=c.name+' chord';
- let svg='<svg viewBox="0 0 190 180" width="100%" style="max-width:190px">';
- for(let x=40;x<=150;x+=22)svg+=`<line x1="${x}" y1="25" x2="${x}" y2="135" stroke="#d4deea" stroke-width="2"/>`;
- for(let y=25;y<=135;y+=22)svg+=`<line x1="40" y1="${y}" x2="150" y2="${y}" stroke="#d4deea" stroke-width="${y===25?5:2}"/>`;
- c.frets.forEach((f,i)=>{
-  if(f>0)svg+=`<circle cx="${40+i*22}" cy="${25+(f-.5)*22}" r="9" fill="#f5bd55"/><text x="${40+i*22}" y="${29+(f-.5)*22}" text-anchor="middle" font-size="10" fill="#172337">${c.fingers[i]}</text>`;
-  else if(f===0)svg+=`<text x="${40+i*22}" y="16" text-anchor="middle" fill="#43d69a" font-size="16">○</text>`;
- });
- svg+='</svg>';
- document.getElementById('chordDiagram').innerHTML=svg;
- document.getElementById('chordInfo').innerHTML='<p>'+c.info+'</p><p>Strings: E A D G B e</p><button class="primary" onclick="markChord()">I practiced this chord ✓</button>';
-}
-function markChord(){
- learned.add(chords[currentChord].name);
- document.getElementById('chordProgress').textContent=learned.size;
- renderChords();
-}
-function nextChord(){selectChord((currentChord+1)%chords.length)}
-renderChords();selectChord(0);
+function playReference(){playFrequency(strings[selectedString].freq)}
 
-const tuning=[40,45,50,55,59,64];
-const noteNames=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-let quizTarget=0;
-function noteAt(string,fret){return noteNames[(tuning[string]+fret)%12]}
-function buildBoard(){
- let html='<tr><td>String</td>'+Array.from({length:13},(_,i)=>'<td>'+i+'</td>').join('')+'</tr>';
- for(let s=0;s<6;s++){
- html+='<tr><td>'+['E','A','D','G','B','e'][s]+'</td>';
- for(let f=0;f<=12;f++){
- let n=noteAt(s,f);
- html+=`<td onclick="tapNote('${n}')" style="cursor:pointer">${f===0?n:`<span>${n}</span>`}</td>`;
- }
- html+='</tr>';
- }
- document.getElementById('board').innerHTML=html;
-}
-function tapNote(n){
- document.getElementById('quizFeedback').textContent='You selected '+n+'. '+(n===quizTarget?'Correct! Great job!':'Keep exploring the fretboard.');
-}
-function newQuiz(){
- quizTarget=['C','D','E','F','G','A','B'][Math.floor(Math.random()*7)];
- document.getElementById('quizQuestion').textContent='Find the note: '+quizTarget;
- document.getElementById('quizFeedback').textContent='Tap a fretboard note to answer.';
- document.getElementById('quizAnswers').innerHTML=['C','D','E','F','G','A','B'].sort(()=>Math.random()-.5).map(n=>`<button onclick="answerNote('${n}')">${n}</button>`).join('');
-}
-function answerNote(n){
- document.getElementById('quizFeedback').textContent=n===quizTarget?'🎉 Correct! Well done!':'Not quite. Try again!';
- if(n===quizTarget)document.getElementById('noteProgress').textContent=Number(document.getElementById('noteProgress').textContent)+1;
-}
-buildBoard();newQuiz();
-
-let audioContext=null,stream=null,raf=null;
-function autoCorrelate(buf,sampleRate){
- let size=buf.length,rms=0;
- for(let i=0;i<size;i++)rms+=buf[i]*buf[i];
- rms=Math.sqrt(rms/size);
+let micStream=null,raf=null,analyser=null;
+function detectFrequency(buffer,sampleRate){
+ const n=buffer.length;
+ let rms=0;
+ for(let i=0;i<n;i++)rms+=buffer[i]*buffer[i];
+ rms=Math.sqrt(rms/n);
  if(rms<0.012)return -1;
- let start=0,end=size-1;
- for(let i=0;i<size/2;i++){if(Math.abs(buf[i])<0.15){start=i;break}}
- for(let i=1;i<size/2;i++){if(Math.abs(buf[size-i])<0.15){end=size-i;break}}
- buf=buf.slice(start,end);size=buf.length;
- let bestOffset=-1,bestCorrelation=0;
- for(let offset=30;offset<size/2;offset++){
- let corr=0;
- for(let i=0;i<size/2;i++)corr+=Math.abs(buf[i]-buf[i+offset]);
- corr=1-corr/(size/2);
- if(corr>bestCorrelation){bestCorrelation=corr;bestOffset=offset}
+ let bestLag=-1,best=0;
+ for(let lag=Math.floor(sampleRate/400);lag<Math.floor(sampleRate/65);lag++){
+  let correlation=0;
+  for(let i=0;i<n-lag;i++)correlation+=buffer[i]*buffer[i+lag];
+  correlation/=n-lag;
+  if(correlation>best){best=correlation;bestLag=lag}
  }
- return bestCorrelation>0.75?sampleRate/bestOffset:-1;
+ return bestLag>0?sampleRate/bestLag:-1;
+}
+function noteFromFrequency(f){
+ const midi=Math.round(69+12*Math.log2(f/440));
+ const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+ return {name:names[(midi%12+12)%12]+(Math.floor(midi/12)-1),
+ target:440*Math.pow(2,(midi-69)/12),
+ cents:Math.round(1200*Math.log2(f/(440*Math.pow(2,(midi-69)/12))))};
 }
 async function toggleMic(){
- if(stream){
-  stream.getTracks().forEach(t=>t.stop());stream=null;
-  cancelAnimationFrame(raf);
-  document.getElementById('micButton').textContent='Start microphone';
-  document.getElementById('tunerStatus').textContent='Microphone is off';
+ if(micStream){
+  micStream.getTracks().forEach(t=>t.stop());
+  micStream=null;cancelAnimationFrame(raf);
+  $('micButton').textContent='Start microphone';
+  $('micStatus').textContent='Microphone is switched off.';
+  $('pitch').textContent='--';$('hz').textContent='Frequency: -- Hz';
+  $('tuneAdvice').textContent='Ready to tune?';
+  return;
+ }
+ if(!navigator.mediaDevices?.getUserMedia){
+  $('micStatus').textContent='Microphone access is not available in this browser. Open the HTTPS website in Safari.';
   return;
  }
  try{
-  stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  audioContext=new (window.AudioContext||window.webkitAudioContext)();
-  await audioContext.resume();
-  const source=audioContext.createMediaStreamSource(stream);
-  const analyser=audioContext.createAnalyser();
-  analyser.fftSize=4096;
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{
+   echoCancellation:false,noiseSuppression:false,autoGainControl:false
+  }});
+  if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+  await audio.resume();
+  const source=audio.createMediaStreamSource(micStream);
+  analyser=audio.createAnalyser();analyser.fftSize=8192;
   source.connect(analyser);
-  let data=new Float32Array(analyser.fftSize);
-  document.getElementById('micButton').textContent='Stop microphone';
-  document.getElementById('tunerStatus').textContent='Listening — play one string';
+  const buffer=new Float32Array(analyser.fftSize);
+  $('micStatus').textContent='Listening! Play one open string.';
+  $('micButton').textContent='Stop microphone';
   function listen(){
-   analyser.getFloatTimeDomainData(data);
-   let freq=autoCorrelate(data,audioContext.sampleRate);
-   if(freq>60&&freq<400){
-    let midi=Math.round(69+12*Math.log2(freq/440));
-    let note=noteNames[(midi+120)%12]+(Math.floor(midi/12)-1);
-    let target=440*Math.pow(2,(midi-69)/12);
-    let cents=Math.round(1200*Math.log2(freq/target));
-    document.getElementById('detectedNote').textContent=note;
-    document.getElementById('frequency').textContent='Frequency: '+freq.toFixed(1)+' Hz';
-    document.getElementById('cents').textContent='Cents: '+cents;
-    document.getElementById('meterFill').style.width=Math.max(0,Math.min(100,50+cents/2))+'%';
-    document.getElementById('tuningAdvice').textContent=Math.abs(cents)<5?'✓ In tune!':cents<0?'Tune this string higher ↑':'Tune this string lower ↓';
+   if(!micStream)return;
+   analyser.getFloatTimeDomainData(buffer);
+   const f=detectFrequency(buffer,audio.sampleRate);
+   if(f>0){
+    const n=noteFromFrequency(f);
+    $('pitch').textContent=n.name;
+    $('hz').textContent='Frequency: '+f.toFixed(1)+' Hz';
+    $('cents').textContent='Tuning difference: '+n.cents+' cents';
+    $('meterFill').style.width=Math.max(0,Math.min(100,50+n.cents/2))+'%';
+    $('tuneAdvice').textContent=Math.abs(n.cents)<=5?'✓ IN TUNE':n.cents<0?'Too low · Tighten slightly ↑':'Too high · Loosen slightly ↓';
    }
    raf=requestAnimationFrame(listen);
   }
   listen();
  }catch(e){
-  document.getElementById('tunerStatus').textContent='Microphone unavailable. Allow microphone permission and try again.';
+  micStream=null;
+  $('micStatus').textContent='Microphone permission was not granted. Allow access in Safari settings and try again.';
  }
 }
 
-const strings=[['E2',82.41],['A2',110],['D3',146.83],['G3',196],['B3',246.94],['E4',329.63]];
-document.getElementById('strings').innerHTML=strings.map(s=>`<div class="string"><span>${s[0]}</span><span>${s[1]} Hz</span></div>`).join('');
+const chords=[
+{name:'Em',f:[0,2,2,0,0,0],desc:'E minor. Put finger 2 on the A string, fret 2. Put finger 3 on the D string, fret 2.'},
+{name:'Am',f:[0,0,2,2,1,0],desc:'A minor. Put finger 1 on B1, finger 2 on D2 and finger 3 on G2.'},
+{name:'C',f:[0,3,2,0,1,0],desc:'C major. Finger 1 on B1, finger 2 on D2, finger 3 on A3.'},
+{name:'G',f:[3,2,0,0,0,3],desc:'G major. Finger 2 on low E3, finger 1 on A2, finger 3 on high E3.'},
+{name:'D',f:[0,0,0,2,3,2],desc:'D major. Finger 1 on G2, finger 3 on B3, finger 2 on high E2.'},
+{name:'E',f:[0,2,2,1,0,0],desc:'E major. Finger 1 on G1, finger 2 on A2, finger 3 on D2.'},
+{name:'Dm',f:[0,0,0,2,3,1],desc:'D minor. Finger 1 on high E1, finger 2 on G2, finger 3 on B3.'},
+{name:'A',f:[0,0,2,2,2,0],desc:'A major. Place three fingers on the D, G and B strings at fret 2.'}
+];
+let chordIndex=0;
+$('chordButtons').innerHTML=chords.map((c,i)=>`<button class="tile" onclick="showChord(${i})"><b>${c.name}</b><small>${progress.chords.includes(c.name)?'✓ Practised':'Learn chord'}</small></button>`).join('');
+function showChord(i){
+ chordIndex=i;const c=chords[i];
+ $('chordTitle').textContent=c.name;
+ let svg='<svg class="diagram" viewBox="0 0 190 175">';
+ for(let x=35;x<=145;x+=22)svg+=`<line x1="${x}" y1="30" x2="${x}" y2="140" stroke="#bdc9d8" stroke-width="2"/>`;
+ for(let y=30;y<=140;y+=22)svg+=`<line x1="35" y1="${y}" x2="145" y2="${y}" stroke="#bdc9d8" stroke-width="${y===30?4:1.5}"/>`;
+ c.f.forEach((f,i)=>{
+  if(f===0)svg+=`<text x="${35+i*22}" y="20" text-anchor="middle" fill="#5ce0a0" font-size="17">○</text>`;
+  else svg+=`<circle cx="${35+i*22}" cy="${30+(f-.5)*22}" r="8" fill="#ffc857"/><text x="${35+i*22}" y="${34+(f-.5)*22}" text-anchor="middle" font-size="10" fill="#172337">${f}</text>`;
+ });
+ svg+='<text x="90" y="162" fill="#a8b6c8" font-size="11" text-anchor="middle">E A D G B e</text></svg>';
+ $('chordDrawing').innerHTML=svg;
+ $('chordDescription').innerHTML='<p>'+c.desc+'</p><p><b>Finger numbers:</b> 1 index · 2 middle · 3 ring · 4 little finger</p>';
+}
+function markChord(){
+ const c=chords[chordIndex];
+ if(!progress.chords.includes(c.name)){
+  progress.chords.push(c.name);progress.xp+=10;save();
+  $('chordButtons').innerHTML=chords.map((v,i)=>`<button class="tile" onclick="showChord(${i})"><b>${v.name}</b><small>${progress.chords.includes(v.name)?'✓ Practised':'Learn chord'}</small></button>`).join('');
+ }
+ $('chordDescription').innerHTML+='<p class="green">✓ Chord marked as practised!</p>';
+}
+function nextChord(){showChord((chordIndex+1)%chords.length)}
+showChord(0);
 
-let metro=null,beat=0;
-function updateBpm(){document.getElementById('bpmDisplay').textContent=document.getElementById('bpm').value+' BPM';if(metro)restartMetro()}
-function restartMetro(){clearInterval(metro);metro=setInterval(tick,60000/Number(document.getElementById('bpm').value))}
-function tick(){
- beat=beat%4+1;
- document.getElementById('beatDisplay').textContent='Beat '+beat+' / 4 '+(beat===1?'●':'○');
- try{
- let c=audioContext||new(window.AudioContext||window.webkitAudioContext)();
- let osc=c.createOscillator(),gain=c.createGain();
- osc.frequency.value=beat===1?1000:650;
- gain.gain.value=.12;
- osc.connect(gain);gain.connect(c.destination);
- osc.start();gain.gain.exponentialRampToValueAtTime(.001,c.currentTime+.07);osc.stop(c.currentTime+.08);
- }catch(e){}
+let metro=null,beatNumber=0;
+function setBpm(v){$('bpm').value=v;updateBpm()}
+function updateBpm(){$('bpmText').textContent=$('bpm').value+' BPM';if(metro)startMetroTimer()}
+$('bpm').oninput=updateBpm;
+function beatTick(){
+ beatNumber=beatNumber%4+1;
+ $('beat').textContent=beatNumber;
+ $('beatHint').textContent=beatNumber===1?'ONE · Start of the bar':'Beat '+beatNumber;
+ playFrequency(beatNumber===1?900:600);
+}
+function startMetroTimer(){
+ clearInterval(metro);
+ metro=setInterval(beatTick,60000/Number($('bpm').value));
 }
 function toggleMetro(){
- if(metro){clearInterval(metro);metro=null;document.getElementById('metroButton').textContent='Start metronome';document.getElementById('beatDisplay').textContent='Stopped';}
- else{beat=0;tick();restartMetro();document.getElementById('metroButton').textContent='Stop metronome'}
+ if(metro){
+  clearInterval(metro);metro=null;
+  $('metroButton').textContent='Start metronome';
+  $('beat').textContent='—';
+ }else{
+  beatNumber=0;beatTick();startMetroTimer();
+  $('metroButton').textContent='Stop metronome';
+ }
 }
-
-const exercises=[
-'🎤 Tune all six open strings.',
-'🎼 Practice the Em and Am chords.',
-'🎸 Change slowly between Am and C.',
-'🎵 Play four downstrokes on each beat.',
-'🏆 Play Am → G → C → E without stopping.'
+const tasks=[
+'Tune all six strings.',
+'Play each open string slowly.',
+'Practise the E minor chord.',
+'Practise the A minor chord.',
+'Change between Em and Am.',
+'Play four slow beats with the metronome.'
 ];
-document.getElementById('exerciseList').innerHTML=exercises.map((e,i)=>`<div class="string"><label><input type="checkbox" class="task"> ${e}</label></div>`).join('');
-function finishSession(){
- let done=[...document.querySelectorAll('.task')].filter(x=>x.checked).length;
- document.getElementById('practiceFeedback').textContent=done+' of 5 exercises completed. '+(done===5?'Amazing work! 🎉':'Keep going. Every minute counts!');
- if(done>0)document.getElementById('sessionProgress').textContent=Number(document.getElementById('sessionProgress').textContent)+1;
+$('lessonTasks').innerHTML=tasks.map((t,i)=>`<label class="row"><span>${i+1}. ${t}</span><input type="checkbox" class="task" data-i="${i}"></label>`).join('');
+function finishLesson(){
+ const checks=[...document.querySelectorAll('.task')];
+ const count=checks.filter(c=>c.checked).length;
+ $('lessonProgress').style.width=(count/6*100)+'%';
+ $('lessonCount').textContent=count+' of 6 completed';
+ $('lessonFeedback').textContent=count===6?'Amazing! You completed your practice session! 🎉':'Good work! Keep practising the remaining exercises.';
+ if(count>0){
+  const key=checks.filter(c=>c.checked).map(c=>c.dataset.i).join(',');
+  if(!progress.tasks.includes(key)){
+   progress.tasks.push(key);progress.xp+=count*2;
+   progress.sessions++;save();
+  }
+ }
 }
+save();
 </script>
 </body>
 </html>
