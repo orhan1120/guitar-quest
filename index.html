@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101321">
+<title>GUITAR QUEST | Your Musical Adventure</title>
+<style>
+:root {
+  --bg:#101321;
+  --panel:#1a2033;
+  --panel2:#222b40;
+  --gold:#ffc857;
+  --cyan:#59e1dc;
+  --white:#f5f7ff;
+  --muted:#9ca9c1;
+  --green:#5ce0a0;
+}
+*{box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+header {
+  padding:22px 18px;
+  background:linear-gradient(135deg,#1c2944,#151a2c);
+  border-bottom:1px solid #35415a;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {font-size:20px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.level-tag {
+  color:var(--gold);
+  border:1px solid #756039;
+  border-radius:30px;
+  padding:7px 12px;
+  font-size:12px;
+}
+main{max-width:850px;margin:auto;padding:22px 17px 60px}
+.hero {
+  padding:26px 22px;
+  border-radius:22px;
+  background:linear-gradient(130deg,#273c60,#242344 70%,#433052);
+  position:relative;
+  overflow:hidden;
+}
+.hero:after {
+  content:"🎸";
+  position:absolute;
+  right:12px;top:15px;
+  font-size:85px;opacity:.2;
+  transform:rotate(-18deg);
+}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:34px;line-height:1.12;margin:12px 0}
+.hero p{color:#d1d9ec;max-width:440px;font-size:14px}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-top:20px
+}
+.stat {
+  background:#101a30a8;
+  padding:13px 8px;
+  border-radius:13px;
+  text-align:center;
+}
+.stat strong{display:block;font-size:21px;color:var(--gold)}
+.stat small{font-size:10px;color:var(--muted)}
+.progress {
+  height:8px;background:#343c51;border-radius:20px;
+  margin-top:12px;overflow:hidden
+}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:.3s}
+.section-title{margin:27px 0 13px;font-size:18px}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid #303c54;
+  border-radius:17px;
+  padding:18px;
+  cursor:pointer;
+  transition:.2s;
+  min-height:145px;
+}
+.card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.card .emoji{font-size:29px}
+.card h3{font-size:16px;margin:10px 0 5px}
+.card p{font-size:12px;color:var(--muted);margin:0}
+.card .difficulty{font-size:10px;color:var(--gold);margin-top:12px}
+.game {
+  display:none;
+  background:var(--panel);
+  border:1px solid #34415a;
+  border-radius:20px;
+  padding:20px;
+  margin-top:22px;
+}
+.game.active{display:block}
+.game-top{display:flex;justify-content:space-between;align-items:center}
+.back {
+  background:transparent;color:var(--muted);
+  border:1px solid #45516a;border-radius:9px;
+  padding:8px 12px;
+}
+.question{text-align:center;margin:24px 0}
+.question h2{font-size:25px;margin:9px 0}
+.question p{color:var(--muted);font-size:13px}
+.chord-box {
+  display:flex;justify-content:center;
+  margin:15px auto;min-height:190px;
+}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice {
+  border:1px solid #46536b;
+  background:var(--panel2);
+  color:var(--white);
+  padding:15px;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+.choice:active{transform:scale(.97)}
+.choice.correct{border-color:var(--green);background:#164b3c}
+.choice.wrong{border-color:#ff7373;background:#542b37}
+.feedback {
+  text-align:center;min-height:45px;
+  padding:13px;color:var(--gold);font-weight:700;
+}
+.primary {
+  border:0;background:linear-gradient(100deg,#f6bc48,#ffdb78);
+  color:#171a28;font-weight:900;font-size:15px;
+  padding:14px 22px;border-radius:12px;
+  width:100%;cursor:pointer;
+}
+.secondary {
+  border:1px solid #45516a;background:var(--panel2);
+  color:white;padding:12px 17px;border-radius:11px;
+  cursor:pointer;
+}
+.center{text-align:center}
+.hidden{display:none!important}
+.tip {
+  margin-top:20px;padding:17px;
+  background:#152c37;border:1px solid #28505a;
+  border-radius:15px;font-size:13px;
+  color:#c9e8e9;
+}
+.achievements{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.achievement {
+  background:var(--panel);
+  border:1px solid #303c54;
+  border-radius:12px;padding:13px 5px;
+  text-align:center;opacity:.4;
+}
+.achievement.unlocked{opacity:1;border-color:var(--gold)}
+.achievement div{font-size:25px}
+.achievement small{font-size:10px}
+footer{text-align:center;color:#71809c;font-size:11px;padding:30px}
+@media(max-width:420px){
+ h1{font-size:29px}
+ .cards{gap:9px}
+ .card{padding:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎸 GUITAR<span> QUEST</span></div>
+  <div class="level-tag" id="level">LEVEL 1</div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">YOUR MUSICAL ADVENTURE STARTS HERE</div>
+  <h1>Become the<br>guitar hero. ✨</h1>
+  <p>Practice. Discover. Play. Every great guitarist started with one note. Your journey begins today.</p>
+  <div class="stats">
+    <div class="stat"><strong id="xp">0</strong><small>⭐ TOTAL XP</small></div>
+    <div class="stat"><strong id="streak">0</strong><small>🔥 BEST STREAK</small></div>
+    <div class="stat"><strong id="done">0</strong><small>🏆 ANSWERS</small></div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+</section>
+
+<div id="home">
+<h2 class="section-title">Choose your adventure ⚔️</h2>
+<div class="cards">
+  <div class="card" onclick="start('chords')">
+    <div class="emoji">🎸</div><h3>Chord Academy</h3>
+    <p>Discover guitar chords and learn their names.</p>
+    <div class="difficulty">BEGINNER FRIENDLY</div>
+  </div>
+  <div class="card" onclick="start('notes')">
+    <div class="emoji">🎵</div><h3>Note Master</h3>
+    <p>Test your knowledge of musical notes.</p>
+    <div class="difficulty">TRAIN YOUR BRAIN</div>
+  </div>
+  <div class="card" onclick="start('speed')">
+    <div class="emoji">⚡</div><h3>Lightning Round</h3>
+    <p>Answer as many questions as you can.</p>
+    <div class="difficulty">SPEED CHALLENGE</div>
+  </div>
+  <div class="card" onclick="start('ear')">
+    <div class="emoji">👂</div><h3>Ear Training</h3>
+    <p>Listen to a note and identify its pitch.</p>
+    <div class="difficulty">MUSICIAN MODE</div>
+  </div>
+</div>
+
+<h2 class="section-title">Your achievements 🏆</h2>
+<div class="achievements">
+ <div class="achievement" id="a1"><div>🌱</div><small>First Steps</small></div>
+ <div class="achievement" id="a2"><div>🔥</div><small>On Fire</small></div>
+ <div class="achievement" id="a3"><div>⭐</div><small>Rising Star</small></div>
+</div>
+<div class="tip">💡 <b>Today's reminder:</b> You don't need to be perfect. You just need to practice a little more than yesterday.</div>
+</div>
+
+<section class="game" id="game">
+ <div class="game-top">
+  <span class="eyebrow" id="mode">CHALLENGE</span>
+  <button class="back" onclick="home()">← Home</button>
+ </div>
+ <div class="question">
+  <div id="questionEmoji" style="font-size:43px">🎸</div>
+  <h2 id="question">Ready?</h2>
+  <p id="instruction">Choose the correct answer.</p>
+ </div>
+ <div class="chord-box" id="diagram"></div>
+ <div class="choices" id="choices"></div>
+ <div class="feedback" id="feedback">Let's play!</div>
+ <button class="primary" id="next" onclick="next()" disabled>Next challenge →</button>
+</section>
+</main>
+
+<footer>MADE WITH ❤️ FOR THE LOVE OF MUSIC<br>GUITAR QUEST · YOUR JOURNEY, YOUR MUSIC.</footer>
+
+<script>
+const chords=[
+ {name:"Em",notes:"E minor",fingers:[0,2,2,0,0,0],description:"One of the easiest guitar chords!"},
+ {name:"Am",notes:"A minor",fingers:[0,1,2,2,0,0],description:"A beautiful, emotional sound."},
+ {name:"C",notes:"C major",fingers:[0,1,0,2,3,0],description:"A classic essential chord."},
+ {name:"G",notes:"G major",fingers:[3,2,0,0,0,3],description:"A powerful and bright chord."},
+ {name:"D",notes:"D major",fingers:[2,3,2,0,0,0],description:"A bright and happy sound."},
+ {name:"E",notes:"E major",fingers:[0,2,2,1,0,0],description:"A strong classic guitar chord."},
+ {name:"A",notes:"A major",fingers:[0,0,2,2,2,0],description:"A warm and cheerful chord."},
+ {name:"Dm",notes:"D minor",fingers:[1,3,2,0,0,0],description:"A wonderfully expressive chord."}
+];
+const notes=["E","F","G","A","B","C","D"];
+const frequencies={C:261.63,D:293.66,E:329.63,F:349.23,G:392,A:440,B:493.88};
+let data=JSON.parse(localStorage.getItem("guitarQuest")||'{"xp":0,"streak":0,"best":0,"done":0}');
+let current=null,mode="chords",answered=false,round=0,timer=null;
+
+function save(){
+ localStorage.setItem("guitarQuest",JSON.stringify(data));
+ document.getElementById("xp").textContent=data.xp;
+ document.getElementById("streak").textContent=data.best;
+ document.getElementById("done").textContent=data.done;
+ document.getElementById("level").textContent="LEVEL "+(Math.floor(data.xp/100)+1);
+ document.getElementById("progressBar").style.width=(data.xp%100)+"%";
+ document.getElementById("a1").classList.toggle("unlocked",data.done>=1);
+ document.getElementById("a2").classList.toggle("unlocked",data.best>=5);
+ document.getElementById("a3").classList.toggle("unlocked",data.xp>=100);
+}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(m){
+ mode=m;round=0;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("game").classList.add("active");
+ document.getElementById("mode").textContent=
+ ({chords:"CHORD ACADEMY",notes:"NOTE MASTER",speed:"LIGHTNING ROUND",ear:"EAR TRAINING"})[m];
+ nextQuestion();
+}
+function home(){
+ clearInterval(timer);
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("game").classList.remove("active");
+}
+function diagram(c){
+ const svg=`<svg width="180" height="185" viewBox="0 0 180 185" aria-label="${c.name} chord diagram">
+ <text x="90" y="14" fill="#ffc857" font-size="14" text-anchor="middle" font-weight="bold">${c.name}</text>
+ ${Array.from({length:6},(_,i)=>`<line x1="${35+i*22}" y1="35" x2="${35+i*22}" y2="145" stroke="#aab6ca" stroke-width="2"/>`).join("")}
+ ${Array.from({length:5},(_,i)=>`<line x1="35" y1="${35+i*25}" x2="145" y2="${35+i*25}" stroke="#8290aa" stroke-width="${i===0?4:1.5}"/>`).join("")}
+ ${c.fingers.map((f,i)=>f?`<circle cx="${35+i*22}" cy="${35+(f-.5)*25}" r="8" fill="#ffc857"/>`:`<text x="${35+i*22}" y="27" font-size="12" fill="#aab6ca" text-anchor="middle">○</text>`).join("")}
+ <text x="90" y="169" fill="#aab6ca" font-size="10" text-anchor="middle">E  A  D  G  B  e</text>
+ </svg>`;
+ document.getElementById("diagram").innerHTML=svg;
+}
+function nextQuestion(){
+ answered=false;round++;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").disabled=true;
+ document.getElementById("next").textContent="Next challenge →";
+ document.getElementById("choices").innerHTML="";
+ document.getElementById("diagram").innerHTML="";
+ clearInterval(timer);
+ if(mode==="chords") chordQuestion();
+ else if(mode==="notes") noteQuestion();
+ else if(mode==="speed") speedQuestion();
+ else earQuestion();
+}
+function chordQuestion(){
+ current=chords[Math.floor(Math.random()*chords.length)];
+ document.getElementById("questionEmoji").textContent="🎸";
+ document.getElementById("question").textContent="Identify this chord!";
+ document.getElementById("instruction").textContent="Look at the finger positions.";
+ diagram(current);
+ makeChoices(current.name,chords.map(c=>c.name));
+}
+function noteQuestion(){
+ current=notes[Math.floor(Math.random()*notes.length)];
+ document.getElementById("questionEmoji").textContent="🎼";
+ document.getElementById("question").textContent="Which musical note is this?";
+ document.getElementById("instruction").textContent="Find the correct note.";
+ document.getElementById("diagram").innerHTML=`<div style="font-size:85px;color:#ffc857;font-weight:900;padding:20px">${current}</div>`;
+ makeChoices(current,notes);
+}
+function speedQuestion(){
+ current=Math.random()<.5?chords[Math.floor(Math.random()*chords.length)].name:notes[Math.floor(Math.random()*notes.length)];
+ document.getElementById("questionEmoji").textContent="⚡";
+ document.getElementById("question").textContent="Find: "+current;
+ document.getElementById("instruction").textContent="Quick! Choose the matching answer.";
+ makeChoices(current,chords.map(c=>c.name).concat(notes));
+}
+function earQuestion(){
+ current=notes[Math.floor(Math.random()*notes.length)];
+ document.getElementById("questionEmoji").textContent="👂";
+ document.getElementById("question").textContent="What note did you hear?";
+ document.getElementById("instruction").textContent="Tap the sound button and listen carefully.";
+ document.getElementById("diagram").innerHTML='<button class="secondary" onclick="playNote()">🔊 Play note</button>';
+ makeChoices(current,notes);
+}
+function makeChoices(answer,all){
+ const opts=shuffle([answer,...shuffle(all.filter(x=>x!==answer)).slice(0,3)]);
+ const box=document.getElementById("choices");
+ opts.forEach(option=>{
+  const b=document.createElement("button");
+  b.className="choice";b.textContent=option;
+  b.onclick=()=>check(option,answer,b);
+  box.appendChild(b);
+ });
+}
+function check(option,answer,button){
+ if(answered)return;
+ answered=true;
+ const good=option===answer;
+ document.querySelectorAll(".choice").forEach(b=>{
+  b.disabled=true;
+  if(b.textContent===answer)b.classList.add("correct");
+ });
+ if(!good)button.classList.add("wrong");
+ if(good){
+  data.xp+=10;data.streak++;data.done++;
+  data.best=Math.max(data.best,data.streak);
+  document.getElementById("feedback").textContent="✨ PERFECT! +10 XP. Keep going!";
+ }else{
+  data.streak=0;
+  document.getElementById("feedback").textContent="💪 Good try! The answer was "+answer+". Learn and try again!";
+ }
+ save();
+ document.getElementById("next").disabled=false;
+ document.getElementById("next").textContent=mode==="speed"?"Next lightning challenge ⚡":"Continue adventure →";
+}
+function next(){nextQuestion()}
+function playNote(){
+ const ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type="triangle";
+ osc.frequency.value=frequencies[current]||440;
+ gain.gain.setValueAtTime(.15,ctx.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1);
+ osc.connect(gain);gain.connect(ctx.destination);
+ osc.start();osc.stop(ctx.currentTime+1);
+}
+save();
+</script>
+</body>
+</html>
